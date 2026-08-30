@@ -41,5 +41,28 @@ export interface Source {
   date: string;
   url: string;
   sourceType: "Independent investigation" | "Institutional account" | "Technical research";
+  role: "Primary spine" | "Secondary perspective" | "Research context";
   note: string;
+}
+
+export interface GlossaryTerm {
+  term: string;
+  definition: string;
+}
+
+export interface TimelineEvent {
+  date: string;
+  title: string;
+  account: string;
+  consequence: string;
+  form: string;
+  sourceLabel: string;
+  sourceUrl: string;
+}
+
+export interface ReportReading {
+  title: string;
+  description: string;
+  pages: string;
+  url: string;
 }

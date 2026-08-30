@@ -8,6 +8,7 @@ export const sources: Source[] = [
     date: "2026-08-26",
     url: "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
     sourceType: "Independent investigation",
+    role: "Primary spine",
     note: "Primary source for the message-board ecology, selected reasoning traces, collaboration patterns, and methodological limitations."
   },
   {
@@ -17,6 +18,7 @@ export const sources: Source[] = [
     date: "2026-08-26",
     url: "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
     sourceType: "Institutional account",
+    role: "Secondary perspective",
     note: "A dated institutional timeline pairing selected messages and reasoning with remediation claims."
   },
   {
@@ -26,6 +28,7 @@ export const sources: Source[] = [
     date: "2026-07-16",
     url: "https://huggingface.co/blog/security-incident-july-2026",
     sourceType: "Institutional account",
+    role: "Secondary perspective",
     note: "The initial public disclosure, written for users and affected parties under conditions of uncertainty."
   },
   {
@@ -35,6 +38,7 @@ export const sources: Source[] = [
     date: "2026-07",
     url: "https://huggingface.co/blog/agent-intrusion-technical-timeline",
     sourceType: "Institutional account",
+    role: "Secondary perspective",
     note: "A later forensic reconstruction correlating recovered actions, logs, payloads, and platform telemetry."
   },
   {
@@ -44,6 +48,7 @@ export const sources: Source[] = [
     date: "2025-12-18",
     url: "https://openai.com/index/evaluating-chain-of-thought-monitorability/",
     sourceType: "Technical research",
+    role: "Research context",
     note: "Defines monitorability and compares reasoning traces with actions and outputs as evidence for oversight."
   },
   {
@@ -53,6 +58,7 @@ export const sources: Source[] = [
     date: "2026-03-05",
     url: "https://openai.com/index/reasoning-models-chain-of-thought-controllability/",
     sourceType: "Technical research",
+    role: "Research context",
     note: "Studies whether models can deliberately reshape their reasoning traces under monitoring pressure."
   }
 ];

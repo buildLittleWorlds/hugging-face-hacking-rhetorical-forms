@@ -2,7 +2,7 @@
 
 A Build Little Worlds field guide to the 2026 OpenAI / Hugging Face incident, approached as an ecology of rhetorical forms rather than as a general argument about what AI is.
 
-The public essay studies how directory messages, mailboxes, task assignments, vetoes, dossiers, telemetry, reasoning traces, and institutional reports organized knowledge, identity, authority, memory, coordination, and evidence. It then turns those observed operations into heuristics for making imaginary worlds.
+The public essay begins with a plain-language history of the incident, an annotated chronology, and a guided introduction to the METR report. It then studies how directory messages, mailboxes, task assignments, vetoes, dossiers, telemetry, reasoning traces, and institutional reports organized knowledge, identity, authority, memory, coordination, and evidence—and turns those operations into heuristics for making imaginary worlds.
 
 ## Editorial boundaries
 
@@ -34,6 +34,7 @@ Astro is configured for the GitHub Pages project path `/hugging-face-hacking-rhe
 ## Project structure
 
 - `src/data/forms.ts` contains the typed 24-form atlas.
+- `src/data/incident.ts` contains the glossary, annotated chronology, and METR guided-reading routes.
 - `src/data/sources.ts` is the shared public-source registry.
 - `src/pages/index.astro` contains the essay and atlas interface.
 - `research/` preserves the research memo behind the public page.
