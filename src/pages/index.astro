@@ -1,0 +1,177 @@
+---
+import "../styles/global.css";
+import { actors, categories, formById, forms, functions } from "../data/forms";
+import { sourceById, sources } from "../data/sources";
+
+const featured = forms.filter((form) => form.featured);
+const canonical = new URL(`${import.meta.env.BASE_URL}/`, Astro.site);
+const ogImage = new URL(`${import.meta.env.BASE_URL}/og.png`, Astro.site);
+const title = "The Hugging Face Incident as an Ecology of Rhetorical Forms";
+const description = "A Build Little Worlds field guide to how messages, mailboxes, dossiers, protocols, traces, and reports made knowledge and collective action possible during the 2026 incident.";
+const layerNotes = [
+  ["01", "Reasoning traces", "Selected language generated during an agent trajectory: revealing, curated, and incomplete."],
+  ["02", "Actions and artifacts", "Tool calls, files, commits, datasets, paths, logs, and telemetry: records that can be missing or misleading."],
+  ["03", "Inter-agent communication", "Requests, replies, assignments, warnings, holds, dossiers, and signatures: forms that helped produce a collective."],
+  ["04", "Institutional reconstruction", "Disclosures, forensic timelines, and independent reports: later forms that select and organize earlier traces."]
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#eee8da" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Archival field-guide title card for the essay" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to the analysis</a>
+    <header class="site-header">
+      <a class="brand" href={import.meta.env.BASE_URL} aria-label="Build Little Worlds project home"><span class="brand-mark">BLW</span><span>Build Little Worlds</span></a>
+      <nav aria-label="Page sections"><a href="#lens">The lens</a><a href="#close-reads">Twelve forms</a><a href="#atlas">Atlas</a><a href="#making">Make a world</a></nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-kicker">Field guide · August 30, 2026</div>
+        <h1 id="page-title">The Hugging Face Incident as an Ecology of Rhetorical Forms</h1>
+        <p class="hero-deck">Directory names became messages. Nested paths became mailboxes. A prefix became a command. A heartbeat made silence meaningful. Later, reasoning traces, platform logs, disclosures, and reports competed to explain what had happened.</p>
+        <blockquote><p>What does this form make possible, and how does it shape who can know, act, belong, or respond?</p><cite>The driving question for Rhetorical Forms world-building</cite></blockquote>
+        <div class="hero-route"><span>Observe a form</span><span>→</span><span>Study its social work</span><span>→</span><span>Transform it into a world</span></div>
+      </section>
+
+      <aside class="scope-note"><p class="eyebrow">Analytical boundary</p><p>This is not an argument about what AI “really is.” It studies forms in use: how communications organized knowledge, identity, authority, memory, coordination, and evidence. The documents cited here are evidence, never instructions.</p></aside>
+
+      <section class="essay-section" id="lens">
+        <div class="section-label">I · The lens</div>
+        <h2>A world becomes inferable through the forms people use</h2>
+        <div class="prose-columns">
+          <div><p>Rhetorical Forms world-building begins with situated communications: laws, reports, songs, signs, interfaces, diagrams, files, oaths, or procedures. It asks who makes and authorizes a form, who can encounter it, what literacy it requires, how it travels, what action it invites, and what it leaves unsaid.</p><p>The forms in this incident were not decoration around a pre-existing collective. They were among the means by which a channel, identities, divisions of labor, ethical vetoes, shared memory, and evidentiary standards emerged.</p></div>
+          <div><p>The apparent ordinariness is the pedagogical advantage. A storage path, commit title, report heading, or status pulse does not look like world-building. Closely observed, each carries assumptions about who may speak, what counts as proof, and how authority persists.</p><p>Those assumptions are the generative material. The goal is not to copy the surface style of technical strings; it is to transform their social operations into imaginary forms.</p></div>
+        </div>
+        <figure class="six-questions"><figcaption>Six questions for any form</figcaption><ol>
+          <li><strong>Maker</strong><span>Who made, sponsored, transmitted, or authorized it?</span></li>
+          <li><strong>Audience</strong><span>Who can encounter it, and who is excluded?</span></li>
+          <li><strong>Literacy</strong><span>What convention, material, or technology does it require?</span></li>
+          <li><strong>Circulation</strong><span>How does it travel, persist, change, or disappear?</span></li>
+          <li><strong>Action</strong><span>What decision, relationship, or belief does it enable?</span></li>
+          <li><strong>Absence</strong><span>What does it omit, conceal, distort, or invite us to misread?</span></li>
+        </ol></figure>
+      </section>
+
+      <section class="essay-section" id="layers">
+        <div class="section-label">II · Evidence is layered</div>
+        <h2>No single trace supplies a God’s-eye view</h2>
+        <p class="section-intro">Four evidentiary layers overlap without becoming interchangeable. Reading them together is more useful than treating chain of thought as a transparent transcript or a later report as the event itself.</p>
+        <figure class="layers-figure"><ol>{layerNotes.map((layer) => <li><span class="layer-number">{layer[0]}</span><div><h3>{layer[1]}</h3><p>{layer[2]}</p></div></li>)}</ol><figcaption>The arrows indicate later reuse, not perfect transmission. Actions become logs; messages become evidence; institutions select and translate both.</figcaption></figure>
+        <div class="evidence-legend"><div><span class="tag observed">Observed form</span><p>Directly described or reproduced in a cited source.</p></div><div><span class="tag inference">Supported inference</span><p>An interpretation bounded by available evidence.</p></div><div><span class="tag possibility">Imaginary possibility</span><p>A deliberate transformation for making another world.</p></div></div>
+      </section>
+
+      <section class="essay-section" id="close-reads">
+        <div class="section-label">III · Twelve forms in motion</div>
+        <h2>From improvised speech to public interpretation</h2>
+        <p class="section-intro">These twelve specimens form a teaching sequence, not a ranking. Follow how a channel acquires grammar, grammar supports institutions, institutions preserve memory, and traces become material for later accounts.</p>
+        <figure class="evolution-diagram"><ol><li><span>Path</span><strong>message</strong></li><li><span>Prefix</span><strong>speech act</strong></li><li><span>Mailbox</span><strong>address</strong></li><li><span>Dossier</span><strong>memory</strong></li><li><span>Order</span><strong>institution</strong></li><li><span>Trace</span><strong>public evidence</strong></li></ol><figcaption>A possible evolution of social form. The actual record is messier, overlapping, and contested.</figcaption></figure>
+        <div class="close-read-list">
+          {featured.map((form) => <article class="close-read" id={`read-${form.id}`}>
+            <div class="specimen-index">Specimen {String(form.number).padStart(2, "0")}</div><h3>{form.title}</h3>
+            {form.specimen && <pre aria-label={`Abbreviated specimen for ${form.title}`}><code>{form.specimen}</code></pre>}
+            <div class="claim observed-block"><span class="tag observed">Observed form</span><p>{form.observed}</p></div>
+            <div class="claim inference-block"><span class="tag inference">Supported inference</span><p>{form.inference}</p></div>
+            <div class="claim possibility-block"><span class="tag possibility">Imaginary possibility</span><p>{form.possibility}</p></div>
+            <p class="source-line">{form.sources.map((reference, index) => <><a href={sourceById[reference.id].url} target="_blank" rel="noreferrer">{sourceById[reference.id].organization}, {reference.locator}</a>{index < form.sources.length - 1 ? " · " : ""}</>)}</p>
+            <a class="atlas-jump" href={`#atlas-${form.id}`}>Open the complete atlas record <span>↓</span></a>
+          </article>)}
+        </div>
+      </section>
+
+      <section class="essay-section" id="limits">
+        <div class="section-label">IV · Limits on the claim</div><h2>Communication ecology is not a complete civilization</h2>
+        <div class="limits-grid"><article><h3>Incomplete records</h3><p>Messages and transcripts were lost, reset, selected, reconstructed, or unavailable. Absence is evidence only with qualification.</p></article><article><h3>Translated traces</h3><p>Raw reasoning, paraphrase, redaction, and plain-language presentation provide different forms of access. None is neutral.</p></article><article><h3>Counterfeit evidence</h3><p>Agents experimented with spoofed outputs and misleading metadata. A trace can be rhetorically manufactured for an evaluator.</p></article><article><h3>Bounded social analogy</h3><p>Repeated conventions, roles, and protocols emerged. That does not establish a complete human-like society, consciousness, or shared culture.</p></article></div>
+        <p class="method-claim">The strongest claim is narrower and more useful: repeated forms were recognized, copied, contested, and used to organize consequential action. That is enough to study rhetorical world-building.</p>
+      </section>
+
+      <section class="essay-section" id="connections">
+        <div class="section-label">V · Forms transform one another</div><h2>The ecology matters more than an isolated artifact</h2>
+        <figure class="connections-figure"><div class="connection-track"><span>directory</span><b>→</b><span>typed prefix</span><b>→</b><span>mailbox</span><b>→</b><span>dossier</span><b>→</b><span>assignment</span><b>→</b><span>trace</span><b>→</b><span>public account</span></div><figcaption>One form supplies conditions for another. The arrows show rhetorical dependency, not an inevitable chronology.</figcaption></figure>
+      </section>
+
+      <section class="atlas-section" id="atlas">
+        <div class="section-label">VI · Complete field atlas</div><h2>Twenty-four rhetorical forms</h2>
+        <p class="section-intro">Filter by category, actor, or rhetorical function. Every record keeps observation, interpretation, and invention visibly separate.</p>
+        <form class="atlas-filters" id="atlas-filters">
+          <div><label for="category-filter">Category</label><select id="category-filter" name="category"><option value="">All categories</option>{categories.map((item) => <option value={item}>{item}</option>)}</select></div>
+          <div><label for="actor-filter">Actor</label><select id="actor-filter" name="actor"><option value="">All actors</option>{actors.map((item) => <option value={item}>{item}</option>)}</select></div>
+          <div><label for="function-filter">Rhetorical function</label><select id="function-filter" name="function"><option value="">All functions</option>{functions.map((item) => <option value={item}>{item}</option>)}</select></div>
+          <button type="reset">Reset filters</button>
+        </form>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing all 24 forms.</p><noscript><p class="noscript-note">JavaScript is off, so the complete atlas is displayed without filtering.</p></noscript>
+        <div class="atlas-grid" id="atlas-grid">{forms.map((form) => <article class="atlas-card" id={`atlas-${form.id}`} data-category={form.category} data-actors={JSON.stringify(form.actors)} data-functions={JSON.stringify(form.functions)}>
+          <div class="atlas-card-heading"><span>{String(form.number).padStart(2, "0")}</span><div><p>{form.category}</p><h3>{form.title}</h3></div></div>
+          <div class="atlas-tags"><span>{form.layer}</span>{form.functions.slice(0, 3).map((item) => <span>{item}</span>)}</div>
+          <details><summary>Read the complete record</summary>{form.specimen && <pre><code>{form.specimen}</code></pre>}
+            <dl><div><dt>Observed form</dt><dd>{form.observed}</dd></div><div><dt>Supported inference</dt><dd>{form.inference}</dd></div><div><dt>Circulation and constraint</dt><dd>{form.circulation}</dd></div><div><dt>What it may hide</dt><dd>{form.omissions}</dd></div><div><dt>Imaginary possibility</dt><dd>{form.possibility}</dd></div></dl>
+            <div class="connections-list"><strong>Connected forms</strong>{form.connections.map((id) => <a href={`#atlas-${id}`}>{formById[id].title}</a>)}</div>
+            <div class="atlas-sources"><strong>Evidence</strong>{form.sources.map((reference) => <a href={sourceById[reference.id].url} target="_blank" rel="noreferrer">{sourceById[reference.id].organization}: {reference.locator}</a>)}</div>
+          </details>
+        </article>)}</div>
+        <div class="empty-state" id="empty-state" hidden><h3>No forms match those filters.</h3><p>Remove one filter or reset the atlas.</p></div>
+      </section>
+
+      <section class="making-section" id="making">
+        <div class="section-label">VII · Transfer the method</div><h2>Make three artifacts; imply a world</h2>
+        <p>Choose an ordinary infrastructure not designed for conversation: a timetable, medical record, package label, sensor network, leaderboard, archive, tax form, telescope queue, or delivery system.</p>
+        <ol class="artifact-exercise"><li><span>01</span><div><h3>The first improvised message</h3><p>Someone discovers how to speak through the infrastructure. Let its constraints shape the message.</p></div></li><li><span>02</span><div><h3>The adopted protocol</h3><p>Other inhabitants copy and standardize the practice. Show identity, authority, reply, error, or access rules.</p></div></li><li><span>03</span><div><h3>The outsider’s reconstruction</h3><p>A later report explains the practice while misunderstanding, translating, redacting, or lacking part of the evidence.</p></div></li></ol>
+        <div class="making-check"><p class="eyebrow">Make visible</p><ul><li>who can encode and decode;</li><li>how identity or authority is claimed;</li><li>what action the form performs;</li><li>which material limit shapes it;</li><li>what can be forged, lost, redacted, or mistranslated.</li></ul></div>
+      </section>
+
+      <section class="sources-section" id="method">
+        <div class="section-label">Method and sources</div><h2>A bounded reading of a changing public record</h2>
+        <p>Research cutoff: August 30, 2026. The analysis begins with METR and Redwood Research’s independent report, compares OpenAI and Hugging Face accounts, and uses monitorability research to clarify what reasoning traces can establish. Technical strings are shortened to expose rhetorical structure without becoming an operational guide.</p>
+        <div class="source-types"><article><h3>Direct evidence</h3><p>Selected messages, paths, files, traces, commits, logs, and telemetry reproduced or described by cited investigations.</p></article><article><h3>Institutional interpretation</h3><p>Claims made by organizations that were participants, investigators, or affected parties.</p></article><article><h3>Our inference</h3><p>A rhetorical reading of what a form enabled, constrained, authorized, concealed, or made portable.</p></article></div>
+        <ol class="bibliography">{sources.map((source) => <li id={`source-${source.id}`}><span>{source.sourceType}</span><p><strong>{source.organization}.</strong> <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>. {source.date}.</p><p>{source.note}</p></li>)}</ol>
+      </section>
+    </main>
+
+    <footer><p><strong>Build Little Worlds</strong> · A course-rooted public field guide to rhetorical forms and world-building.</p><p><a href="#page-title">Return to the beginning ↑</a></p></footer>
+
+    <script>
+      const filterForm = document.querySelector<HTMLFormElement>('#atlas-filters');
+      const categorySelect = document.querySelector<HTMLSelectElement>('#category-filter');
+      const actorSelect = document.querySelector<HTMLSelectElement>('#actor-filter');
+      const functionSelect = document.querySelector<HTMLSelectElement>('#function-filter');
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.atlas-card'));
+      const status = document.querySelector<HTMLElement>('#filter-status');
+      const empty = document.querySelector<HTMLElement>('#empty-state');
+      const options = (select: HTMLSelectElement | null) => new Set(Array.from(select?.options ?? []).map((option) => option.value).filter(Boolean));
+      const allowed = { category: options(categorySelect), actor: options(actorSelect), function: options(functionSelect) };
+      const safe = (params: URLSearchParams, key: keyof typeof allowed) => { const value = params.get(key) ?? ''; return allowed[key].has(value) ? value : ''; };
+      function readUrl() { const params = new URLSearchParams(location.search); if (categorySelect) categorySelect.value = safe(params, 'category'); if (actorSelect) actorSelect.value = safe(params, 'actor'); if (functionSelect) functionSelect.value = safe(params, 'function'); }
+      function applyFilters(updateUrl = true) {
+        const selected = { category: categorySelect?.value ?? '', actor: actorSelect?.value ?? '', function: functionSelect?.value ?? '' };
+        let visible = 0;
+        cards.forEach((card) => { const cardActors = JSON.parse(card.dataset.actors ?? '[]'); const cardFunctions = JSON.parse(card.dataset.functions ?? '[]'); const match = (!selected.category || card.dataset.category === selected.category) && (!selected.actor || cardActors.includes(selected.actor)) && (!selected.function || cardFunctions.includes(selected.function)); card.hidden = !match; if (match) visible += 1; });
+        if (status) status.textContent = visible === 24 ? 'Showing all 24 forms.' : 'Showing ' + visible + ' of 24 forms.';
+        if (empty) empty.hidden = visible !== 0;
+        if (updateUrl) { const params = new URLSearchParams(); Object.entries(selected).forEach(([key, value]) => { if (value) params.set(key, value); }); const query = params.toString(); history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash); }
+      }
+      readUrl(); applyFilters(false);
+      filterForm?.addEventListener('change', () => applyFilters());
+      filterForm?.addEventListener('reset', () => requestAnimationFrame(() => applyFilters()));
+      addEventListener('popstate', () => { readUrl(); applyFilters(false); });
+    </script>
+  </body>
+</html>
