@@ -40,7 +40,7 @@ export interface Source {
   title: string;
   date: string;
   url: string;
-  sourceType: "Independent investigation" | "Institutional account" | "Technical research";
+  sourceType: "Independent investigation" | "Institutional account" | "Technical research" | "Interpretive essay";
   role: "Primary spine" | "Secondary perspective" | "Research context";
   note: string;
 }

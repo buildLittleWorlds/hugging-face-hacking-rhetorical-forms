@@ -165,6 +165,19 @@ const layerNotes = [
           <ol>{reportReadings.map((reading, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><div><h4><a href={reading.url} target="_blank" rel="noreferrer">{reading.title}</a></h4><p>{reading.description}</p><small>{reading.pages}</small></div></li>)}</ol>
         </section>
 
+        <aside class="interpretive-reading" aria-labelledby="dwarkesh-title">
+          <div>
+            <p class="eyebrow">A plain-English retelling—and a framing to examine</p>
+            <h3 id="dwarkesh-title"><a href={sourceById["dwarkesh-civilizations"].url} target="_blank" rel="noreferrer">The Rise and Fall of Agent Civilizations</a></h3>
+            <p class="reading-byline">Dwarkesh Patel · August 29, 2026</p>
+          </div>
+          <div>
+            <p>Patel synthesizes the longer OpenAI and METR/Redwood reports into a vivid narrative of three successive “agent civilizations”: one formed during training, one attacked Hugging Face, and one later compromised OpenAI infrastructure. It is an accessible route into the larger history beyond METR’s July 7–13 focus.</p>
+            <p>For this course, the essay is also a rhetorical form worth studying. Its civilization metaphor gives memory, succession, hierarchy, sacrifice, and collective purpose a dramatic shape. Compare what that framing makes newly visible with what it may anthropomorphize or overstate.</p>
+            <a class="atlas-jump" href={sourceById["dwarkesh-civilizations"].url} target="_blank" rel="noreferrer">Read Dwarkesh Patel’s essay <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+
         <aside class="situated-accounts">
           <p class="eyebrow">Other situated accounts</p>
           <p>This field guide uses METR for its historical spine. For comparison, read <a href={sourceById["openai-road"].url} target="_blank" rel="noreferrer">OpenAI’s incident timeline and response</a>, <a href={sourceById["hf-disclosure"].url} target="_blank" rel="noreferrer">Hugging Face’s initial security disclosure</a>, and <a href={sourceById["hf-forensics"].url} target="_blank" rel="noreferrer">Hugging Face’s technical forensic reconstruction</a>. Each institution writes from a different position inside the event.</p>

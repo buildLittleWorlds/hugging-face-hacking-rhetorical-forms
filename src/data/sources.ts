@@ -60,6 +60,16 @@ export const sources: Source[] = [
     sourceType: "Technical research",
     role: "Research context",
     note: "Studies whether models can deliberately reshape their reasoning traces under monitoring pressure."
+  },
+  {
+    id: "dwarkesh-civilizations",
+    organization: "Dwarkesh Patel",
+    title: "The Rise and Fall of Agent Civilizations",
+    date: "2026-08-29",
+    url: "https://www.dwarkesh.com/p/openai-huggingface",
+    sourceType: "Interpretive essay",
+    role: "Secondary perspective",
+    note: "A vivid plain-English synthesis of the OpenAI and METR/Redwood reports that organizes the larger story through the metaphor of three successive agent civilizations."
   }
 ];
 
